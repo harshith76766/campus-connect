@@ -11,13 +11,11 @@ import {
   ArrowRight,
   GraduationCap,
   Home,
-  Compass,
   Settings,
   Search,
   Bell,
   Sparkles,
   BookOpen,
-  Plus,
 } from "lucide-react";
 import { supabase } from "../services/supabase";
 
@@ -145,7 +143,6 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard-layout">
-
       {/* SIDEBAR */}
       <aside className="dashboard-sidebar">
         <div className="dashboard-brand">
@@ -240,8 +237,6 @@ export default function Dashboard() {
 
       {/* MAIN CONTENT */}
       <main className="dashboard-main">
-
-        {/* TOP BAR */}
         <header className="dashboard-topbar">
           <div>
             <span className="topbar-label">STUDENT COMMUNITY</span>
@@ -260,7 +255,9 @@ export default function Dashboard() {
             <button
               className="topbar-icon"
               title="Notifications"
-              onClick={() => setError("Notifications are not available yet.")}
+              onClick={() =>
+                setError("Notifications are not available yet.")
+              }
             >
               <Bell size={19} />
             </button>
@@ -383,13 +380,15 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* FEATURE SECTION */}
+        {/* FEATURES */}
         <section className="dashboard-feature-section">
           <div className="dashboard-heading">
             <div>
               <span className="section-kicker">DISCOVER</span>
               <h2>Explore Campus Connect</h2>
-              <p>Everything your campus community needs in one place.</p>
+              <p>
+                Everything your campus community needs in one place.
+              </p>
             </div>
 
             <span className="feature-count">04 FEATURES</span>
@@ -406,7 +405,9 @@ export default function Dashboard() {
                   onClick={() => navigate(feature.path)}
                 >
                   <div className="feature-card-top">
-                    <div className={`dashboard-feature-icon ${feature.color}`}>
+                    <div
+                      className={`dashboard-feature-icon ${feature.color}`}
+                    >
                       <Icon size={26} />
                     </div>
 
@@ -429,7 +430,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* CAMPUS MESSAGE */}
+        {/* BOTTOM BANNER */}
         <section className="dashboard-bottom-banner">
           <div className="bottom-banner-icon">
             <BookOpen size={25} />
