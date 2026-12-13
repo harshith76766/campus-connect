@@ -10,6 +10,14 @@ import {
   LogOut,
   ArrowRight,
   GraduationCap,
+  Home,
+  Compass,
+  Settings,
+  Search,
+  Bell,
+  Sparkles,
+  BookOpen,
+  Plus,
 } from "lucide-react";
 import { supabase } from "../services/supabase";
 
@@ -77,41 +85,46 @@ export default function Dashboard() {
     {
       title: "Campus Match",
       description:
-        "Discover students, find friends and connect with people who share your interests.",
+        "Meet students, find friends and connect with people who share your interests.",
       icon: Users,
       path: "/campus-match",
       color: "purple",
+      tag: "CONNECT",
     },
     {
       title: "Campus Gigs",
       description:
-        "Explore student services, tutoring and opportunities to earn.",
+        "Discover student services, freelance opportunities and ways to earn.",
       icon: BriefcaseBusiness,
       path: "/gigs",
       color: "blue",
+      tag: "EARN",
     },
     {
       title: "Marketplace",
       description:
-        "Buy and sell books, electronics and other student essentials.",
+        "Buy and sell books, electronics and everyday student essentials.",
       icon: ShoppingBag,
       path: "/marketplace",
       color: "orange",
+      tag: "TRADE",
     },
     {
       title: "Messages",
       description:
-        "Communicate with your campus connections.",
+        "Stay in touch and communicate with your campus connections.",
       icon: MessageCircle,
       path: "/messages",
       color: "green",
+      tag: "CHAT",
     },
   ];
 
   if (loading) {
     return (
       <div className="dashboard-loading">
-        Loading your dashboard...
+        <GraduationCap size={32} />
+        <p>Preparing your campus...</p>
       </div>
     );
   }
@@ -127,70 +140,259 @@ export default function Dashboard() {
     );
   }
 
+  const firstName =
+    profile?.full_name?.trim().split(" ")[0] || "Student";
+
   return (
-    <div className="dashboard-page">
-      <header className="dashboard-navbar">
+    <div className="dashboard-layout">
+
+      {/* SIDEBAR */}
+      <aside className="dashboard-sidebar">
         <div className="dashboard-brand">
-          <GraduationCap size={28} />
+          <div className="brand-icon">
+            <GraduationCap size={25} />
+          </div>
           <span>Campus Connect</span>
         </div>
 
-        <div className="dashboard-nav-actions">
+        <div className="sidebar-label">MENU</div>
+
+        <nav className="sidebar-nav">
+          <button className="sidebar-link active">
+            <Home size={19} />
+            <span>Dashboard</span>
+          </button>
+
           <button
-            className="dashboard-profile-btn"
+            className="sidebar-link"
+            onClick={() => navigate("/campus-match")}
+          >
+            <Users size={19} />
+            <span>Campus Match</span>
+          </button>
+
+          <button
+            className="sidebar-link"
+            onClick={() => navigate("/gigs")}
+          >
+            <BriefcaseBusiness size={19} />
+            <span>Campus Gigs</span>
+          </button>
+
+          <button
+            className="sidebar-link"
+            onClick={() => navigate("/marketplace")}
+          >
+            <ShoppingBag size={19} />
+            <span>Marketplace</span>
+          </button>
+
+          <button
+            className="sidebar-link"
+            onClick={() => navigate("/messages")}
+          >
+            <MessageCircle size={19} />
+            <span>Messages</span>
+          </button>
+        </nav>
+
+        <div className="sidebar-label sidebar-bottom-label">
+          ACCOUNT
+        </div>
+
+        <nav className="sidebar-nav">
+          <button
+            className="sidebar-link"
             onClick={() => navigate("/profile")}
           >
             <UserCircle size={19} />
-            Profile
+            <span>My Profile</span>
           </button>
 
           <button
-            className="dashboard-logout-btn"
+            className="sidebar-link"
+            onClick={() => navigate("/profile")}
+          >
+            <Settings size={19} />
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div className="sidebar-user">
+          <div className="sidebar-avatar">
+            {firstName.charAt(0).toUpperCase()}
+          </div>
+
+          <div className="sidebar-user-info">
+            <strong>{profile?.full_name || "Student"}</strong>
+            <span>{profile?.department || "Campus member"}</span>
+          </div>
+
+          <button
+            className="sidebar-logout"
             onClick={handleLogout}
+            title="Logout"
           >
             <LogOut size={18} />
-            Logout
           </button>
         </div>
-      </header>
+      </aside>
 
-      <main className="dashboard-content">
-        <section className="dashboard-welcome">
+      {/* MAIN CONTENT */}
+      <main className="dashboard-main">
+
+        {/* TOP BAR */}
+        <header className="dashboard-topbar">
           <div>
-            <span className="dashboard-eyebrow">
-              YOUR CAMPUS, YOUR COMMUNITY
+            <span className="topbar-label">STUDENT COMMUNITY</span>
+            <h2>Your Dashboard</h2>
+          </div>
+
+          <div className="topbar-actions">
+            <button
+              className="topbar-icon"
+              onClick={() => navigate("/campus-match")}
+              title="Discover students"
+            >
+              <Search size={19} />
+            </button>
+
+            <button
+              className="topbar-icon"
+              title="Notifications"
+              onClick={() => setError("Notifications are not available yet.")}
+            >
+              <Bell size={19} />
+            </button>
+
+            <button
+              className="topbar-profile"
+              onClick={() => navigate("/profile")}
+            >
+              <UserCircle size={21} />
+              <span>My Profile</span>
+            </button>
+          </div>
+        </header>
+
+        {/* WELCOME SECTION */}
+        <section className="dashboard-hero">
+          <div className="hero-content">
+            <span className="hero-eyebrow">
+              <Sparkles size={15} />
+              YOUR CAMPUS. YOUR COMMUNITY.
             </span>
 
             <h1>
-              Welcome back, {profile?.full_name || "Student"}!
+              Hey, {firstName}!
+              <br />
+              <span>Ready to explore?</span>
             </h1>
 
             <p>
-              Connect, collaborate and discover opportunities
-              around your university.
+              Your university life is more than just lectures.
+              Meet people, discover opportunities and make
+              something meaningful happen.
             </p>
 
             {profile?.department && (
-              <span className="dashboard-student-info">
+              <div className="hero-student-info">
+                <GraduationCap size={17} />
                 {profile.department}
                 {profile.semester
-                  ? ` • Semester ${profile.semester}`
+                  ? ` · Semester ${profile.semester}`
                   : ""}
-              </span>
+              </div>
             )}
+
+            <button
+              className="hero-button"
+              onClick={() => navigate("/campus-match")}
+            >
+              Explore your campus
+              <ArrowRight size={18} />
+            </button>
           </div>
 
-          <div className="dashboard-welcome-icon">
-            <GraduationCap size={70} />
+          <div className="hero-decoration">
+            <div className="hero-circle hero-circle-one" />
+            <div className="hero-circle hero-circle-two" />
+            <div className="hero-illustration">
+              <GraduationCap size={100} strokeWidth={1.2} />
+              <Sparkles className="hero-sparkle" size={30} />
+            </div>
+            <span className="hero-decoration-text">
+              CONNECT · CREATE · GROW
+            </span>
           </div>
         </section>
 
-        <section className="dashboard-section">
-          <div className="dashboard-section-heading">
+        {/* QUICK ACTIONS */}
+        <section className="dashboard-quick-section">
+          <div className="dashboard-heading">
             <div>
-              <h2>Explore Campus Connect</h2>
-              <p>Everything you need in one campus community.</p>
+              <span className="section-kicker">GET STARTED</span>
+              <h2>Quick actions</h2>
             </div>
+          </div>
+
+          <div className="quick-actions-grid">
+            <button
+              className="quick-action-card"
+              onClick={() => navigate("/campus-match")}
+            >
+              <div className="quick-action-icon purple">
+                <Users size={21} />
+              </div>
+              <span>Find students</span>
+              <ArrowRight size={16} />
+            </button>
+
+            <button
+              className="quick-action-card"
+              onClick={() => navigate("/gigs")}
+            >
+              <div className="quick-action-icon blue">
+                <BriefcaseBusiness size={21} />
+              </div>
+              <span>Explore gigs</span>
+              <ArrowRight size={16} />
+            </button>
+
+            <button
+              className="quick-action-card"
+              onClick={() => navigate("/marketplace")}
+            >
+              <div className="quick-action-icon orange">
+                <ShoppingBag size={21} />
+              </div>
+              <span>Visit marketplace</span>
+              <ArrowRight size={16} />
+            </button>
+
+            <button
+              className="quick-action-card"
+              onClick={() => navigate("/profile")}
+            >
+              <div className="quick-action-icon green">
+                <UserCircle size={21} />
+              </div>
+              <span>Update profile</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </section>
+
+        {/* FEATURE SECTION */}
+        <section className="dashboard-feature-section">
+          <div className="dashboard-heading">
+            <div>
+              <span className="section-kicker">DISCOVER</span>
+              <h2>Explore Campus Connect</h2>
+              <p>Everything your campus community needs in one place.</p>
+            </div>
+
+            <span className="feature-count">04 FEATURES</span>
           </div>
 
           <div className="dashboard-feature-grid">
@@ -203,10 +405,14 @@ export default function Dashboard() {
                   className="dashboard-feature-card"
                   onClick={() => navigate(feature.path)}
                 >
-                  <div
-                    className={`dashboard-feature-icon ${feature.color}`}
-                  >
-                    <Icon size={27} />
+                  <div className="feature-card-top">
+                    <div className={`dashboard-feature-icon ${feature.color}`}>
+                      <Icon size={26} />
+                    </div>
+
+                    <span className="feature-tag">
+                      {feature.tag}
+                    </span>
                   </div>
 
                   <h3>{feature.title}</h3>
@@ -214,16 +420,43 @@ export default function Dashboard() {
                   <p>{feature.description}</p>
 
                   <span className="dashboard-feature-link">
-                    Explore <ArrowRight size={16} />
+                    Explore feature
+                    <ArrowRight size={17} />
                   </span>
                 </button>
               );
             })}
           </div>
         </section>
-      </main>
 
-      {error && <p className="dashboard-error">{error}</p>}
+        {/* CAMPUS MESSAGE */}
+        <section className="dashboard-bottom-banner">
+          <div className="bottom-banner-icon">
+            <BookOpen size={25} />
+          </div>
+
+          <div>
+            <h3>Make your campus experience count.</h3>
+            <p>
+              Learn something new, meet someone interesting
+              and make the most of your university journey.
+            </p>
+          </div>
+
+          <button onClick={() => navigate("/profile")}>
+            My profile <ArrowRight size={17} />
+          </button>
+        </section>
+
+        {error && (
+          <p className="dashboard-error">{error}</p>
+        )}
+
+        <footer className="dashboard-footer">
+          <span>© 2026 Campus Connect</span>
+          <span>Built for students, by students.</span>
+        </footer>
+      </main>
     </div>
   );
 }
