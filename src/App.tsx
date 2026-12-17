@@ -1,6 +1,6 @@
-
+import BrowseGigRequests from "./pages/BrowseGigRequests";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import PostGigRequest from "./pages/PostGigRequest";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -20,6 +20,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/post-gig-request" element={<PostGigRequest />} />
+        <Route path="/browse-gig-requests" element={<BrowseGigRequests />} />
 
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
